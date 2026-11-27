@@ -1,9 +1,5 @@
 fn primero<T>(items: &[T]) -> Option<&T> {
-    if items.len() == 0 {
-        None
-    } else {
-        items.first()
-    }
+    items.first()
 }
 
 fn intercambiar<A, B>(par: (A, B)) -> (B, A) {
