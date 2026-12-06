@@ -66,14 +66,17 @@ mod tests {
     #[test]
     fn retirar_mas_del_disponible_falla_y_no_cambia_el_saldo() {
         let mut cuenta_corriente = CuentaCorriente::new(100.0, 50.0);
-        assert!(cuenta_corriente.retirar(151.0).is_err());
+        let result = cuenta_corriente.retirar(151.0);
+        assert!(result.is_err());
+        assert_eq!(result.unwrap_err(), ErrorCuenta::SaldoInsuficiente);
         assert_eq!(cuenta_corriente.saldo(), 100.0);
-
     }
 
     #[test]
     fn ingresar_cero_es_cantidad_no_valida() {
         let mut cuenta_corriente = CuentaCorriente::new(100.0, 50.0);
-        assert!(cuenta_corriente.ingresar(0.0).is_err());
+        let result = cuenta_corriente.ingresar(0.0);
+        assert!(result.is_err());
+        assert_eq!(result.unwrap_err(), ErrorCuenta::CantidadNoValida);
     }
 }
