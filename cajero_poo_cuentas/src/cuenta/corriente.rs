@@ -46,3 +46,34 @@ impl Cuenta for CuentaCorriente {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn nueva_cuenta_tiene_saldo_y_disponible_correctos() {
+        let cuenta_corriente = CuentaCorriente::new(100.0, 50.0);
+        assert_eq!(cuenta_corriente.saldo(), 100.0);
+        assert_eq!(cuenta_corriente.disponible(), 150.0);
+    }
+
+    #[test]
+    fn retirar_dentro_del_descubierto_deja_saldo_negativo() {
+        let mut cuenta_corriente = CuentaCorriente::new(100.0, 50.0);
+        assert_eq!(cuenta_corriente.retirar(120.0), Ok(()));
+        assert_eq!(cuenta_corriente.saldo(), -20.0);
+    }
+
+    #[test]
+    fn retirar_mas_del_disponible_falla_y_no_cambia_el_saldo() {
+        let mut cuenta_corriente = CuentaCorriente::new(100.0, 50.0);
+        assert!(cuenta_corriente.retirar(151.0).is_err());
+        assert_eq!(cuenta_corriente.saldo(), 100.0);
+
+    }
+
+    #[test]
+    fn ingresar_cero_es_cantidad_no_valida() {
+        let mut cuenta_corriente = CuentaCorriente::new(100.0, 50.0);
+        assert!(cuenta_corriente.ingresar(0.0).is_err());
+    }
+}
