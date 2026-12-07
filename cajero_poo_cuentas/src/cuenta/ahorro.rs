@@ -61,26 +61,26 @@ mod tests {
     use super::*;
     #[test]
     fn ingresar_aumenta_el_saldo() {
-        let mut corriente_ahorro = CuentaAhorro::new(100.0, 0.02, 1);
-        assert_eq!(corriente_ahorro.ingresar(50.0), Ok(()));
-        assert_eq!(corriente_ahorro.saldo(), 150.0);
+        let mut cuenta_ahorro = CuentaAhorro::new(100.0, 0.02, 1);
+        assert_eq!(cuenta_ahorro.ingresar(50.0), Ok(()));
+        assert_eq!(cuenta_ahorro.saldo(), 150.0);
     }
 
     #[test]
     fn retirar_mas_que_el_saldo_falla() {
-        let mut corriente_ahorro = CuentaAhorro::new(100.0, 0.02, 1);
-        let result = corriente_ahorro.retirar(151.0);
+        let mut cuenta_ahorro = CuentaAhorro::new(100.0, 0.02, 1);
+        let result = cuenta_ahorro.retirar(151.0);
         assert!(result.is_err());
         assert_eq!(result.unwrap_err(), ErrorCuenta::SaldoInsuficiente);
-        assert_eq!(corriente_ahorro.saldo(), 100.0);
+        assert_eq!(cuenta_ahorro.saldo(), 100.0);
     }
 
     #[test]
     fn la_retirada_que_supera_el_limite_falla() {
-        let mut corriente_ahorro = CuentaAhorro::new(100.0, 0.02, 2);
-        assert_eq!(corriente_ahorro.retirar(20.0), Ok(()));
-        assert_eq!(corriente_ahorro.retirar(20.0), Ok(()));
-        let result = corriente_ahorro.retirar(20.0);
+        let mut cuenta_ahorro = CuentaAhorro::new(100.0, 0.02, 2);
+        assert_eq!(cuenta_ahorro.retirar(20.0), Ok(()));
+        assert_eq!(cuenta_ahorro.retirar(20.0), Ok(()));
+        let result = cuenta_ahorro.retirar(20.0);
         assert!(result.is_err());
         assert_eq!(result.unwrap_err(), ErrorCuenta::LimiteRetiradas(2));
     }
